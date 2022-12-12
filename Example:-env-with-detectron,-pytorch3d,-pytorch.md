@@ -1,0 +1,14 @@
+### Main package specfification
+- cuda home: 11.3
+- pytorch=1.10
+
+```
+conda create -n cu113torch110
+conda activate cu113torch110
+
+# pytorch
+conda install pytorch==1.10.1 torchvision==0.11.2 torchaudio==0.10.1 cudatoolkit=11.3 -c pytorch -c conda-forge
+
+# detectron2
+# pytorch3d
+```
