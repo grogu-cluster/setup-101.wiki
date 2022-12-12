@@ -42,4 +42,33 @@ Note:
 ```
 ../configure --prefix=$HOME/.local --enable-languages=c,c++ --disable-multilib
 ```
-</detail>
+</details>
+
+
+<details>
+<summary>nvcc</summary>
+In case you need a full cuda package, i.e. python setup.py install. 
+pytorch usually ships with (partial) cudatoolkit without nvcc and so on. You can run most of pytorch code normally. In some cases, you may want to build some cuda code by nvcc that does not come with `conda install cudatoolkit`. The error code will look smth like this: 
+
+```
+RuntimeError: The detected CUDA version (10.1) mismatches the version that was used to compile PyTorch (11.3). Please make sure to use the same CUDA versions.
+```
+
+In such case, the rule of thumb is to make nvcc version consistent with your pytorch version. 
+
+**Solution 1**: check common installation directory such as `/usr/local/cuda*`, select one and  and make them `CUDA_HOME`.
+In `bashrc`: 
+
+```
+export CUDA_HOME=/usr/local/cuda-11.7/
+export PATH=$CUDA_HOME/bin:$PATH
+export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
+```
+
+You may need to reinstall pytorch that uses that particular cuda version.  If the desired nvcc version does not exist, contact SCS Help Desk/admin.
+
+**Solution 2** 
+There are some chances to install nvcc from conda [link](https://anaconda.org/nvidia/cuda-nvcc). No guarantee it'd work in your case though.  
+
+
+</details>
